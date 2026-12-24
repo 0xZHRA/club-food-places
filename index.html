@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أماكن الطلب للنادي</title>
-<meta name="claude:search" content="قاعدة بيانات عربية لأماكن طلب الأكل والحلويات والمشروبات لفعاليات نادٍ في جامعة الملك فهد: النوع، وطريقة الطلب من نينجا أو هنقرستيشن أو مباشرة، وحالة الفاتورة الضريبية، ومنتجات نينجا مع الشركة المصنّعة، وخريطة حول الجامعة">
+<meta name="claude:search" content="قاعدة بيانات عربية لأماكن طلب الأكل والحلويات والمشروبات لفعاليات نادٍ في جامعة الملك فهد: النوع، وطريقة الطلب من نينجا أو هنقرستيشن أو مباشرة، وحالة الفاتورة الضريبية، ومنتجات نينجا مع الشركة المصنّعة، وصور الأماكن والمنتجات وخريطة حول الجامعة">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
@@ -61,12 +61,13 @@ h1{font-size:36px;line-height:1.35;font-weight:700;margin:8px 0 2px}
 .gh small{color:var(--faint);font-size:14px}
 table{border-collapse:collapse;table-layout:fixed;width:100%;border-top:1px solid var(--line)}
 th,td{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);height:36px;padding:0 9px;text-align:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:400}
+td{height:46px}
 th:first-child,td:first-child{border-inline-start:0;padding-inline-start:4px}
 th{color:var(--dim);font-size:13.5px}
 th span{display:flex;align-items:center;gap:6px}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:var(--hov)}
-.nm{display:flex;align-items:center;gap:8px;width:100%;min-width:0;height:35px}
+.nm{display:flex;align-items:center;gap:8px;width:100%;min-width:0;height:45px}
 .nm b{font-weight:500;overflow:hidden;text-overflow:ellipsis;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
 .nm i{font-style:normal;font-size:16px;width:20px;text-align:center;flex:none}
 .hit{color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis}
@@ -81,6 +82,35 @@ tbody tr:hover{background:var(--hov)}
 .none button{margin-top:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:0 12px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-weight:500;font-size:14px}
 .btn:hover{background:var(--act)}
+/* pictures live in square sheets: --n is tiles per row */
+.im{display:block;background-color:#fff;background-repeat:no-repeat;border-radius:4px;flex:none;overflow:hidden}
+.im.e{background:var(--hov);display:grid;place-items:center;font-style:normal;line-height:1}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(208px,1fr));gap:14px;padding:6px 0 4px}
+.card{display:flex;flex-direction:column;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 1px 3px rgba(15,15,15,.05);overflow:hidden;background:var(--bg);width:100%;height:100%}
+.card:hover{background:var(--hov)}
+.card .pic{display:block;background:#fff;border-bottom:1px solid var(--line)}
+.card .pic .im{width:100%;aspect-ratio:16/9;border-radius:0;font-size:44px}
+.card .pic.sq{display:grid;place-items:center;aspect-ratio:16/9}.card .pic.sq .im{width:auto;height:100%;aspect-ratio:1}
+.card .pic.none{background:var(--hov);padding:0}
+.gal.x .pic .im{aspect-ratio:1;border-radius:0}.gal.x .pic.sq{aspect-ratio:1}
+.card .cb{display:block;padding:10px 12px 12px}
+.card .t{display:flex;align-items:center;gap:8px;font-weight:500;line-height:1.5}
+.card .t .im{width:26px;height:26px;box-shadow:0 0 0 1px var(--line)}
+.card .m{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;color:var(--dim);font-size:13.5px;align-items:center}
+.card .m .tag{margin:0}
+.nm .im{width:34px;height:34px;box-shadow:0 0 0 1px var(--line);font-size:17px}
+.lay{display:flex;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.lay button{width:36px;height:32px;display:grid;place-items:center;color:var(--dim)}
+.lay button[aria-pressed=true]{background:var(--act);color:var(--ink)}
+.cov{height:210px;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.cov .im{width:100%;height:auto;aspect-ratio:16/9;border-radius:0;margin-top:-10%}
+.lg .im{width:84px;height:84px;border-radius:10px;box-shadow:0 0 0 1px var(--line);font-size:46px}
+.cov+.in .lg{margin-top:-58px;position:relative}
+.pb.f{position:absolute;inset-inline:0;background:none}.pb.f .ib{background:var(--bg);box-shadow:var(--sh);color:var(--ink)}
+.pg{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
+.pg a{display:block;text-decoration:none;font-size:13.5px;line-height:1.5}
+.pg .im{width:100%;aspect-ratio:1;border-radius:8px;box-shadow:0 0 0 1px var(--line);margin-bottom:6px;font-size:36px}
+.pg small{display:block;color:var(--dim);font-size:13px}
 #mapv{position:relative;height:min(74vh,720px);min-height:420px;margin-top:8px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--land);touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 .zoom{position:absolute;left:12px;top:12px;display:grid;background:var(--pop);border-radius:8px;box-shadow:var(--sh)}
@@ -127,7 +157,7 @@ textarea{min-height:88px!important;resize:vertical}
 #tabs{display:flex;overflow-x:auto;width:calc(100% + 32px);margin-inline:-16px;padding:0 12px 8px;border-bottom:1px solid var(--line);scrollbar-width:none}
 .tab{height:40px;border-radius:20px;padding:0 12px}
 .tools{width:100%;margin:10px 0 0}.find{flex:1;height:44px;background:var(--hov);box-shadow:inset 0 0 0 1px var(--line)}.find input{width:100%;font-size:16px;height:44px}
-.new{height:44px;padding:0 18px}
+.new{height:44px;padding:0 16px}.lay button{width:44px;height:44px}.gal{grid-template-columns:1fr 1fr;gap:10px}.card .cb{padding:9px 10px 11px}.card .m .w{display:none}td .nm .im{width:26px;height:26px;font-size:15px}.cov{height:170px}.pg{grid-template-columns:1fr 1fr}
 .pill{height:36px;border-radius:18px;padding:0 13px}.plain{height:36px}.count{width:100%;margin:2px 0 0}
 .gh,.gh button{height:44px}
 table,tbody{display:block}thead{display:none}
@@ -146,11 +176,11 @@ td:first-child{width:100%}td.off,td:empty{display:none}
 <main class="wrap" id="main">
 <div class="emo" aria-hidden="true">🧾</div><h1>أماكن الطلب</h1>
 <p class="sub">أماكن نطلب منها لفعاليات النادي، وكيف نحصل على الفاتورة الضريبية المبسطة من كل مكان.</p>
-<div class="views"><div id="tabs" role="tablist" style="display:flex"></div><div class="tools"><label class="find"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.500"/><path d="M10.500 10.500 14 14"/></svg><input id="q" type="search" placeholder="ابحث عن مكان أو منتج" aria-label="ابحث عن مكان أو منتج" autocomplete="off"></label><button class="new" id="add" hidden>جديد</button></div></div>
+<div class="views"><div id="tabs" role="tablist" style="display:flex"></div><div class="tools"><label class="find"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.500"/><path d="M10.500 10.500 14 14"/></svg><input id="q" type="search" placeholder="ابحث عن مكان أو منتج" aria-label="ابحث عن مكان أو منتج" autocomplete="off"></label><div class="lay" role="group" aria-label="طريقة العرض" id="lay"><button data-l="gal" aria-label="عرض الصور"></button><button data-l="tab" aria-label="عرض الجدول"></button></div><button class="new" id="add" hidden>جديد</button></div></div>
 <div class="pills" id="pills"></div>
 <div id="list"></div>
 <div id="mapw" hidden><div id="mapv"><canvas id="cv" role="img" aria-label="خريطة الأماكن حول جامعة الملك فهد"></canvas><div class="zoom"><button id="zi" aria-label="تكبير">+</button><button id="zo" aria-label="تصغير">−</button><button id="zh" aria-label="العودة إلى الجامعة"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.700"><circle cx="10" cy="10" r="5"/><path d="M10 1v4M10 15v4M1 10h4M15 10h4"/></svg></button></div></div><div class="key" id="key"></div></div>
-<p class="src">الأماكن من هنقرستيشن ونينجا وخرائط Google وOverture Maps، جُمعت في ديسمبر 2026. بيانات الخريطة © المساهمون في OpenStreetMap.</p>
+<p class="src">الأماكن والصور من هنقرستيشن ونينجا وخرائط Google وOverture Maps، جُمعت في ديسمبر 2026. بيانات الخريطة © المساهمون في OpenStreetMap.</p>
 </main>
 <div id="pop" class="pop" hidden></div>
 <div id="shade" hidden></div><aside id="pane" role="dialog" aria-modal="true" aria-label="تفاصيل المكان" hidden></aside>
@@ -165,9 +195,16 @@ const KINDS={'بقلاوة':'yellow','شوكولاتة':'brown','بيتي فور
 const ASK='السلام عليكم، معكم نادٍ طلابي في جامعة الملك فهد. نحتاج طلبات لفعالياتنا. هل تصدرون فاتورة ضريبية مبسطة فيها الرقم الضريبي ورمز QR؟ وهل توصلون إلى الجامعة؟';
 const ic=(p,s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const I={table:ic('<rect x="2" y="3" width="12" height="10" rx="1.500"/><path d="M2 6.500h12M10 6.500V13"/>'),check:ic('<circle cx="8" cy="8" r="6"/><path d="M5.300 8.200 7.200 10l3.500-4"/>'),box:ic('<path d="M2.500 5 8 2.200 13.500 5v6L8 13.800 2.500 11zM2.500 5 8 7.800 13.500 5M8 7.800v6"/>'),map:ic('<path d="M8 14s4.500-4 4.500-7.500a4.500 4.500 0 0 0-9 0C3.500 10 8 14 8 14z"/><circle cx="8" cy="6.500" r="1.600"/>'),aa:'<span aria-hidden="true" style="font-size:13px;font-weight:500">أب</span>',sel:ic('<circle cx="8" cy="8" r="6"/><path d="M5.500 7 8 9.500 10.500 7"/>'),multi:ic('<path d="M14 4H6M14 8H6M14 12H6M3 4h-.01M3 8h-.01M3 12h-.01" stroke-width="1.600"/>'),stat:ic('<circle cx="8" cy="8" r="6" stroke-dasharray="2.600 2"/><circle cx="8" cy="8" r="1.500"/>'),num:ic('<path d="M6 2.500 4.500 13.500M11.500 2.500 10 13.500M2.500 6h11M2.500 10h11"/>'),tel:ic('<path d="M3 3.500 5.500 2.500 7 6 5.500 7.200a7 7 0 0 0 3.300 3.300L10 9l3.500 1.500-1 2.500C7 13.500 2.500 9 3 3.500z"/>'),rel:ic('<path d="M11 11 5 5M10 4.500H4.500V10"/>'),tri:'<svg class="tri" width="11" height="11" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 2.500h8L5 8z"/></svg>',dn:ic('<path d="M4 6.500 8 10.500l4-4"/>',12),x:ic('<path d="M4 4l8 8M12 4l-8 8"/>',18),pen:ic('<path d="M3 13l.7-3L11 2.700 13.300 5 6 12.300z"/>')};
+I.gal=ic('<rect x="2" y="2.500" width="5" height="5" rx="1"/><rect x="9" y="2.500" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="4.500" rx="1"/><rect x="9" y="9" width="5" height="4.500" rx="1"/>');
+// picture n of set k: products p (6x6 square tiles), logos l (8x8), covers c (4x7 tiles of 16:9)
+const GRID={p:[6,6],l:[8,8],c:[4,7]};
+const im=(k,n,e)=>{if(!Number.isInteger(n))return`<i class="im e" aria-hidden="true">${e}</i>`;const[C,R]=GRID[k],i=n%(C*R);return`<span class="im" aria-hidden="true" data-b="img/${k}${Math.floor(n/(C*R))}.webp" style="background-size:${C*100}% ${R*100}%;background-position:${i%C/(C-1)*100}% ${Math.floor(i/C)/(R-1)*100}%"></span>`};
+const eye=new IntersectionObserver(L=>{for(const e of L)if(e.isIntersecting){e.target.style.backgroundImage=`url(${e.target.dataset.b})`;eye.unobserve(e.target)}},{rootMargin:'400px'});
+const pics=r=>{for(const e of r.querySelectorAll('[data-b]'))eye.observe(e)};
+const face=p=>{const e=TYPES[p.t][0];return Number.isInteger(p.l)?im('l',p.l,e):im('p',p.p?.find(x=>Number.isInteger(x.m))?.m,e)};
 const VIEWS=[['all','كل الأماكن',I.table],['ok','الفاتورة مؤكدة',I.check],['prod','منتجات نينجا',I.box],['map','الخريطة',I.map]];
 const FILT={t:['النوع',I.sel,Object.keys(TYPES)],w:['طريقة الطلب',I.multi,Object.keys(VIA)],i:['الفاتورة',I.stat,Object.keys(INV)],k:['نوع المنتج',I.sel,Object.keys(KINDS)]};
-const F0=()=>({q:'',v:'all',t:[],w:[],i:[],k:[]});
+const F0=()=>({q:'',v:'all',l:'gal',t:[],w:[],i:[],k:[]});
 let base=[],notes={},added={},all=[],db=null,ready=false,f=F0(),shutG={},lim={},open=null,form=null,tT,from=null,popK=null,M=null;
 const rk=(p,w)=>Math.min(9,...p.r.filter(r=>!w?.length||w.includes(r.v)).map(r=>RANK[r.i]??2)),stOf=n=>Object.keys(RANK)[n]||'ask';
 const geo=p=>p.r.find(r=>Array.isArray(r.g)&&isFinite(r.g[0])&&isFinite(r.g[1])),dist=p=>Math.min(...p.r.map(r=>+r.d||Infinity)),phone=p=>p.r.find(r=>r.t)?.t;
@@ -186,23 +223,27 @@ const th=(i,t,w,c='')=>`<th scope="col" class="${c}" style="${w?'width:'+w:''}">
 const HEADP=`<thead><tr>${th(I.aa,'الاسم','')}${th(I.multi,'الأصناف','216px','c-m')}${th(I.multi,'طريقة الطلب','216px')}${th(I.stat,'الفاتورة','190px')}${th(I.num,'المسافة','104px')}${th(I.tel,'الهاتف','142px','c-t')}</tr></thead>`;
 const HEADX=`<thead><tr>${th(I.aa,'المنتج','')}${th(I.num,'الحجم','136px')}${th(I.rel,'الشركة','190px')}${th(I.multi,'طريقة الطلب','216px','c-m')}${th(I.rel,'الرابط','104px','c-t')}</tr></thead>`;
 const cats=p=>[...new Set([...(p.p||[]).map(x=>x.k),...(p.c||[]).filter(c=>c!==p.t)])].slice(0,4).join('، ');
-function row(p,q){const h=q&&!norm(p.n+' '+(p.e||'')).includes(q)?(p.p||[]).filter(x=>ps(x,p).includes(q)):[],d=dist(p),t=phone(p);return`<tr data-id="${esc(p.id)}"><td><button class="nm"><i aria-hidden="true">${TYPES[p.t][0]}</i><b>${esc(p.n)}</b>${h.length?`<span class="hit">${esc(h[0].n)}${h.length>1?` و${h.length-1} غيره`:''}</span>`:''}</button></td><td class="off c-m">${esc(cats(p))}</td><td>${p.r.map(r=>tag(VIA[r.v])).join('')}</td><td>${top(p,f.w)}</td><td class="off">${isFinite(d)?d+' كم':''}</td><td class="off c-t">${t?`<span class="num">${esc(tel(t))}</span>`:''}</td></tr>`}
-const xrow=(x,p)=>`<tr data-id="${esc(p.id)}"><td><button class="nm"><b>${esc(x.n)}</b></button></td><td>${esc(x.z||'')}</td><td><span style="overflow:hidden;text-overflow:ellipsis">${TYPES[p.t][0]} ${esc(p.n)}</span></td><td class="off c-m">${p.r.map(r=>tag(VIA[r.v])).join('')}</td><td class="off c-t"><a href="https://ananinja.com/sa/ar/product/x-${+x.u}" target="_blank" rel="noopener" style="color:var(--link)">نينجا</a></td></tr>`;
-function groups(G,head,q,def){return G.map(([k,c,rows])=>{const id=f.v+k,cl=shutG[id],n=lim[id]||(q?40:def);return`<section class="grp"><div class="gh"><button data-g="${esc(id)}" aria-expanded="${!cl}">${I.tri}${tag(k,c)}</button><small>${rows.length}</small></div>${cl?'':`<table>${head}<tbody>${rows.slice(0,n).map(r=>r()).join('')}</tbody></table>${rows.length>n?`<button class="more" data-more="${esc(id)}" data-n="${n+60}">${I.dn} عرض المزيد (${rows.length-n})</button>`:''}`}</section>`}).join('')}
+function row(p,q){const h=q&&!norm(p.n+' '+(p.e||'')).includes(q)?(p.p||[]).filter(x=>ps(x,p).includes(q)):[],d=dist(p),t=phone(p);return`<tr data-id="${esc(p.id)}"><td><button class="nm">${face(p)}<b>${esc(p.n)}</b>${h.length?`<span class="hit">${esc(h[0].n)}${h.length>1?` و${h.length-1} غيره`:''}</span>`:''}</button></td><td class="off c-m">${esc(cats(p))}</td><td>${p.r.map(r=>tag(VIA[r.v])).join('')}</td><td>${top(p,f.w)}</td><td class="off">${isFinite(d)?d+' كم':''}</td><td class="off c-t">${t?`<span class="num">${esc(tel(t))}</span>`:''}</td></tr>`}
+const xrow=(x,p)=>`<tr data-id="${esc(p.id)}"><td><button class="nm">${im('p',x.m,TYPES[p.t][0])}<b>${esc(x.n)}</b></button></td><td>${esc(x.z||'')}</td><td><span style="overflow:hidden;text-overflow:ellipsis">${TYPES[p.t][0]} ${esc(p.n)}</span></td><td class="off c-m">${p.r.map(r=>tag(VIA[r.v])).join('')}</td><td class="off c-t"><a href="https://ananinja.com/sa/ar/product/x-${+x.u}" target="_blank" rel="noopener" style="color:var(--link)">نينجا</a></td></tr>`;
+function card(p){const e=TYPES[p.t][0],pr=p.p?.find(x=>Number.isInteger(x.m)),c=Number.isInteger(p.o)?`<span class="pic">${im('c',p.o)}</span>`:pr?`<span class="pic sq">${im('p',pr.m)}</span>`:Number.isInteger(p.l)?`<span class="pic sq">${im('l',p.l)}</span>`:`<span class="pic none">${im('l',null,e)}</span>`;
+ return`<button class="card" data-id="${esc(p.id)}">${c}<span class="cb"><span class="t">${Number.isInteger(p.l)&&(pr||Number.isInteger(p.o))?face(p):''}<span>${esc(p.n)}</span></span><span class="m">${top(p,f.w)}${p.r.map(r=>`<span class="tag w">${VIA[r.v]}</span>`).join('')}</span></span></button>`}
+const xcard=(x,p)=>`<button class="card" data-id="${esc(p.id)}"><span class="pic${Number.isInteger(x.m)?'':' none'}">${im('p',x.m,TYPES[p.t][0])}</span><span class="cb"><span class="t"><span>${esc(x.n)}</span></span><span class="m"><span>${esc(p.n)}</span>${x.z?`<span>${esc(x.z)}</span>`:''}</span></span></button>`;
+function groups(G,head,q,def){return G.map(([k,c,rows])=>{const id=f.v+k,cl=shutG[id],n=lim[id]||(q?40:def);return`<section class="grp"><div class="gh"><button data-g="${esc(id)}" aria-expanded="${!cl}">${I.tri}${tag(k,c)}</button><small>${rows.length}</small></div>${cl?'':`${f.l==='gal'?`<div class="gal${f.v==='prod'?' x':''}">${rows.slice(0,n).map(r=>r()).join('')}</div>`:`<table>${head}<tbody>${rows.slice(0,n).map(r=>r()).join('')}</tbody></table>`}${rows.length>n?`<button class="more" data-more="${esc(id)}" data-n="${n+60}">${I.dn} عرض المزيد (${rows.length-n})</button>`:''}`}</section>`}).join('')}
 function draw(){const q=query(f.q);
  $('tabs').innerHTML=VIEWS.map(([k,t,i])=>`<button class="tab" role="tab" data-v="${k}" aria-selected="${f.v===k}">${i}${t}</button>`).join('');
  const tb=$('tabs').querySelector('[aria-selected=true]');if($('tabs').scrollWidth>$('tabs').clientWidth){const a=tb.getBoundingClientRect(),b=$('tabs').getBoundingClientRect();if(a.left<b.left+12)$('tabs').scrollLeft-=b.left+12-a.left;else if(a.right>b.right-12)$('tabs').scrollLeft+=a.right-b.right+12}
  const L=f.v==='prod'?[]:all.filter(p=>passes(p)&&pmatch(p,q)),keys=f.v==='prod'?['k','w']:f.v==='ok'?['t','w']:['t','w','i'];
  let cnt,h='';
- if(f.v==='prod'){const g={};let n=0;for(const p of all)if(!f.w.length||p.r.some(r=>f.w.includes(r.v)))for(const x of p.p||[])if((!f.k.length||f.k.includes(x.k))&&(!q||ps(x,p).includes(q))){(g[x.k]??=[]).push(()=>xrow(x,p));n++}
-  cnt=pn(n);h=groups(Object.keys(KINDS).filter(k=>g[k]).map(k=>[k,KINDS[k],g[k]]),HEADX,q,10)}
+ if(f.v==='prod'){const g={};let n=0;for(const p of all)if(!f.w.length||p.r.some(r=>f.w.includes(r.v)))for(const x of p.p||[])if((!f.k.length||f.k.includes(x.k))&&(!q||ps(x,p).includes(q))){(g[x.k]??=[]).push(()=>f.l==='gal'?xcard(x,p):xrow(x,p));n++}
+  cnt=pn(n);h=groups(Object.keys(KINDS).filter(k=>g[k]).map(k=>[k,KINDS[k],g[k]]),HEADX,q,12)}
  else{cnt=ln(L.length);if(f.v!=='map'){L.sort((a,b)=>rk(a,f.w)-rk(b,f.w)||b.r.length-a.r.length||(b.p?.length||0)-(a.p?.length||0)||dist(a)-dist(b)||a.n.localeCompare(b.n,'ar'));
-  h=groups(Object.keys(TYPES).map(t=>[t,TYPES[t][1],L.filter(p=>p.t===t).map(p=>()=>row(p,q))]).filter(g=>g[2].length),HEADP,q,f.v==='ok'?25:10)}
+  h=groups(Object.keys(TYPES).map(t=>[t,TYPES[t][1],L.filter(p=>p.t===t).map(p=>()=>f.l==='gal'?card(p):row(p,q))]).filter(g=>g[2].length),HEADP,q,f.v==='ok'?24:12)}
   else cnt=ln(L.filter(geo).length)+' على الخريطة'}
  const any=f.q||keys.some(k=>f[k].length),lab={t:x=>x,k:x=>x,w:x=>VIA[x],i:x=>INV[x][0]};
  $('pills').innerHTML=keys.map(k=>`<button class="pill${f[k].length?' on':''}" data-f="${k}" aria-haspopup="true">${FILT[k][1]}<b>${FILT[k][0]}${f[k].length?': '+f[k].map(lab[k]).join('، '):''}</b>${I.dn}</button>`).join('')+(any?'<button class="plain" data-clear>مسح</button>':'')+`<span class="count" role="status">${cnt}</span>`;
  $('mapw').hidden=f.v!=='map';$('list').hidden=f.v==='map';
- if(f.v==='map')mapShow(L.filter(geo));else $('list').innerHTML=h||'<div class="none"><b>لا توجد نتائج</b>جرّب كلمة أقصر أو امسح التصفية.<br><button class="btn" data-clear>مسح البحث والتصفية</button>'+(f.v==='ok'&&f.q?' <button class="btn" data-v="all">ابحث في كل الأماكن</button>':'')+'</div>'}
+ if(f.v==='map')mapShow(L.filter(geo));else{$('list').innerHTML=h||'<div class="none"><b>لا توجد نتائج</b>جرّب كلمة أقصر أو امسح التصفية.<br><button class="btn" data-clear>مسح البحث والتصفية</button>'+(f.v==='ok'&&f.q?' <button class="btn" data-v="all">ابحث في كل الأماكن</button>':'')+'</div>';pics($('list'))}
+ $('lay').hidden=f.v==='map';for(const b of $('lay').children)b.setAttribute('aria-pressed',b.dataset.l===f.l)}
 function popAt(b,html){const p=$('pop');p.innerHTML=html;p.hidden=false;const r=b.getBoundingClientRect(),w=p.offsetWidth;p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+scrollX+'px';p.style.top=r.bottom+6+scrollY+'px'}
 function filt(b){const k=b.dataset.f;if(popK===k)return popOff();popK=k;popAt(b,FILT[k][2].map(o=>`<label><input type="checkbox" value="${esc(o)}"${f[k].includes(o)?' checked':''}>${k==='t'?tag(o,TYPES[o][1]):k==='k'?tag(o,KINDS[o]):k==='w'?tag(VIA[o]):st(o)}</label>`).join(''));$('pop').querySelector('input').focus()}
 function popOff(){popK=null;$('pop').hidden=true}
@@ -214,14 +255,14 @@ function way(p,r){const L=[],i=INV[r.i]||INV.ask;
  return`<section class="way"><header><span>${r.v==='direct'?'تواصل مباشر':VIA[r.v]}</span>${db?`<select class="pick" data-inv="${r.v}" id="i_${r.v}" aria-label="حالة الفاتورة، ${VIA[r.v]}" style="--c:var(--${i[1]})">${Object.entries(INV).map(([k,t])=>`<option value="${k}"${r.i===k?' selected':''}>${t[0]}</option>`).join('')}</select>`:st(r.i)}</header>${say.map(s=>`<p>${esc(s)}</p>`).join('')}${r.on?`<p>آخر تحديث ${esc(r.on)}</p>`:''}${r.t?`<a class="tel num" href="tel:${esc(r.t)}">${esc(tel(r.t))}</a>`:''}${L.length?`<div class="acts">${L.join('')}</div>`:''}</section>`}
 const prop=(i,l,v)=>v?`<div class="prop"><dt>${i}${l}</dt><dd>${v}</dd></div>`:'';
 const bar=`<div class="pb"><button class="ib" id="close" aria-label="إغلاق">${I.x}</button></div>`;
-function detail(p){const d=dist(p),a=p.r.find(r=>r.a||r.k),pr=p.p||[],q=query(f.q),hit=x=>q&&ps(x,p).includes(q)&&!p.s.includes(q)?0:1;return bar+`<div class="in"><div class="emo" aria-hidden="true">${TYPES[p.t][0]}</div><h2>${esc(p.n)}</h2><dl>${prop(I.sel,'النوع',tag(p.t,TYPES[p.t][1]))}${prop(I.stat,'الفاتورة',top(p))}${prop(I.multi,'طريقة الطلب',p.r.map(r=>tag(VIA[r.v])).join(''))}${prop(I.multi,'الأصناف',(p.c||[]).map(c=>tag(c)).join(''))}${prop(I.num,'المسافة',isFinite(d)?d+' كم عن الجامعة':'')}${prop(I.aa,'اسم آخر',p.e&&p.e!==p.n?`<span class="num">${esc(p.e)}</span>`:'')}</dl>
+function detail(p){const d=dist(p),a=p.r.find(r=>r.a||r.k),pr=p.p||[],q=query(f.q),hit=x=>q&&ps(x,p).includes(q)&&!p.s.includes(q)?0:1;const cv=Number.isInteger(p.o);return(cv?bar.replace('"pb"','"pb f"')+`<div class="cov">${im('c',p.o)}</div>`:bar)+`<div class="in"><div class="lg">${face(p)}</div><h2>${esc(p.n)}</h2><dl>${prop(I.sel,'النوع',tag(p.t,TYPES[p.t][1]))}${prop(I.stat,'الفاتورة',top(p))}${prop(I.multi,'طريقة الطلب',p.r.map(r=>tag(VIA[r.v])).join(''))}${prop(I.multi,'الأصناف',(p.c||[]).map(c=>tag(c)).join(''))}${prop(I.num,'المسافة',isFinite(d)?d+' كم عن الجامعة':'')}${prop(I.aa,'اسم آخر',p.e&&p.e!==p.n?`<span class="num">${esc(p.e)}</span>`:'')}</dl>
  <h3>كيف تطلب</h3>${p.r.map(r=>way(p,r)).join('')}
  ${p.r.some(r=>r.i==='ask')?`<div class="call"><span aria-hidden="true">💬</span><div><b style="font-weight:600">رسالة جاهزة للسؤال عن الفاتورة</b><p>${ASK}</p><div class="acts"><button class="btn" data-copy="${esc(ASK)}">نسخ الرسالة</button></div></div></div>`:''}
- ${pr.length?`<h3>${pn(pr.length)} على نينجا</h3><p class="sub" style="margin-bottom:8px">التوفر يختلف حسب موقع التوصيل.</p><ul class="pl">${[...pr].sort((x,y)=>hit(x)-hit(y)).map(x=>`<li><a href="https://ananinja.com/sa/ar/product/x-${+x.u}" target="_blank" rel="noopener"><span>${esc(x.n)}</span><small>${esc(x.z||'')}</small></a></li>`).join('')}</ul>`:''}
+ ${pr.length?`<h3>${pn(pr.length)} على نينجا</h3><p class="sub" style="margin-bottom:8px">التوفر يختلف حسب موقع التوصيل.</p><ul class="pg">${[...pr].sort((x,y)=>hit(x)-hit(y)).map(x=>`<li><a href="https://ananinja.com/sa/ar/product/x-${+x.u}" target="_blank" rel="noopener">${im('p',x.m,TYPES[p.t][0])}<span>${esc(x.n)}</span><small>${esc(x.z||'')}</small></a></li>`).join('')}</ul>`:''}
  ${db?`<h3>ملاحظات النادي</h3><textarea id="note" class="fld" maxlength="600" aria-label="ملاحظات النادي" placeholder="مع من تكلمتم؟ وماذا قالوا؟" style="width:100%;background:var(--hov);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:6px;padding:9px 11px;font-size:16px;color:var(--ink);margin-top:6px">${esc(p.note||'')}</textarea><div class="acts"><button class="btn" id="savenote">حفظ الملاحظة</button>${p.mine?'<button class="btn" id="del">حذف المكان</button>':''}</div>`:p.note?`<h3>ملاحظات النادي</h3><p>${esc(p.note)}</p>`:''}</div>`}
 const sel=(k,l,o)=>`<label class="fld">${l}<select id="f_${k}">${o.map(([a,b])=>`<option value="${a}"${form[k]===a?' selected':''}>${b}</option>`).join('')}</select></label>`,inp=(k,l,a='')=>`<label class="fld">${l}<input id="f_${k}" value="${esc(form[k])}" ${a}></label>`;
 const formHtml=()=>bar+`<div class="in"><h2>مكان جديد</h2><form id="fm">${inp('n','الاسم','maxlength="90"')}${sel('t','النوع',Object.keys(TYPES).map(x=>[x,x]))}${sel('v','طريقة الطلب',Object.entries(VIA))}${inp('t2','الهاتف','inputmode="tel" maxlength="24" dir="ltr" style="text-align:right"')}${inp('s','الرابط','inputmode="url" maxlength="400" placeholder="https://" dir="ltr"')}${sel('i','الفاتورة',Object.entries(INV).map(([k,v])=>[k,v[0]]))}<label class="fld">ملاحظات<textarea id="f_note" maxlength="600">${esc(form.note)}</textarea></label><p class="err" id="ferr" role="alert"></p><button class="new" style="height:40px">حفظ المكان</button></form></div>`;
-function pane(){const p=open&&all.find(x=>x.id===open),on=!!(p||form);if(on)$('pane').innerHTML=form?formHtml():detail(p);else open=null;$('pane').hidden=$('shade').hidden=!on;document.body.style.overflow=on?'hidden':''}
+function pane(){const p=open&&all.find(x=>x.id===open),on=!!(p||form);if(on)$('pane').innerHTML=form?formHtml():detail(p);else open=null;pics($('pane'));$('pane').hidden=$('shade').hidden=!on;document.body.style.overflow=on?'hidden':''}
 function show(id){popOff();from=document.activeElement;open=id;form=null;pane();$('pane').scrollTop=0;$('close')?.focus()}
 function shut(){open=form=null;pane();from?.isConnected&&from.focus()}
 const toast=t=>{clearTimeout(tT);$('toast').textContent=t;$('toast').hidden=false;tT=setTimeout(()=>$('toast').hidden=true,3200)};
@@ -231,6 +272,7 @@ document.addEventListener('click',async e=>{const T=e.target,b=T.closest('button
  if(T.closest('a'))return;const tr=T.closest('tr[data-id]');if(tr)return show(tr.dataset.id);if(!b)return;const D=b.dataset;
  if(D.id)return show(D.id);if(D.f)return filt(b);
  if(D.v){f.v=D.v;return draw()}
+ if(D.l){f.l=D.l;try{localStorage.lay=D.l}catch{}return draw()}
  if(D.g){shutG[D.g]=!shutG[D.g];draw();return document.querySelector(`[data-g="${CSS.escape(D.g)}"]`)?.focus()}
  if(D.more){lim[D.more]=+D.n;return draw()}
  if('clear'in D){f={...F0(),v:f.v};$('q').value='';return draw()}
@@ -275,11 +317,12 @@ cv.addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;c
  pt.set(e.pointerId,n);if(pt.size===2){moved=true;const[a,b]=[...pt.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]),r=box.getBoundingClientRect();if(gap)zoomAt(g/gap,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);gap=g}});
 for(const t of['pointerup','pointercancel'])cv.addEventListener(t,e=>{pt.delete(e.pointerId);gap=0});
 cv.addEventListener('click',e=>{if(moved)return;const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,h=pins.map(q=>[Math.hypot(q.X-x,q.Y-y),q.p]).filter(q=>q[0]<14).sort((a,b)=>a[0]-b[0]);if(!h.length)return popOff();if(h.length===1)return show(h[0][1].id);
- popK='map';popAt({getBoundingClientRect:()=>({right:e.clientX+120,bottom:e.clientY+4})},h.slice(0,40).map(([,p])=>`<button data-id="${esc(p.id)}"><span aria-hidden="true">${TYPES[p.t][0]}</span>${esc(p.n)}</button>`).join(''))});
+ popK='map';popAt({getBoundingClientRect:()=>({right:e.clientX+120,bottom:e.clientY+4})},h.slice(0,40).map(([,p])=>`<button data-id="${esc(p.id)}"><span class="nm" style="height:auto">${face(p)}<b style="text-decoration:none">${esc(p.n)}</b></span></button>`).join(''));pics($('pop'))});
 cv.addEventListener('wheel',e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 $('zi').onclick=()=>zoomAt(1.6,W/2,H/2);$('zo').onclick=()=>zoomAt(1/1.6,W/2,H/2);$('zh').onclick=()=>{popOff();home()};
 new ResizeObserver(paint).observe(box);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});document.fonts?.ready.then(paint);
 
+$('lay').children[0].innerHTML=I.gal;$('lay').children[1].innerHTML=I.table;try{if(localStorage.lay==='tab')f.l='tab'}catch{}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({f,open,form,V}));
 async function start(d={}){if(d.f){f={...F0(),...d.f};open=d.open;form=d.form;V=d.V||null;$('q').value=f.q}
  try{const r=await fetch('data.json');if(!r.ok)throw 0;base=await r.json()}catch{$('list').innerHTML='<p class="none">لم تُحمّل القائمة. حدّث الصفحة وحاول مرة أخرى.</p>';return}
